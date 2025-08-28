@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>MoneyMate 💛 My Budget Tracker</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Link to CSS -->
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Chart.js for pie chart -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+  <div class="app">
+
+    <!-- Header -->
+    <header class="header">
+      <div class="title">
+        <img class="logo" src="https://cdn-icons-png.flaticon.com/512/6470/6470993.png" alt="Money icon">
+        <h1>MoneyMate</h1>
+      </div>
+      <button id="themeToggle" class="btn ghost" title="Toggle theme">🌓</button>
+    </header>
+
+    <!-- Summary cards -->
+    <section class="cards">
+      <div class="card">
+        <div class="card-title">Income</div>
+        <div class="card-value" id="totalIncome">₹0</div>
+      </div>
+      <div class="card">
+        <div class="card-title">Expense</div>
+        <div class="card-value" id="totalExpense">₹0</div>
+      </div>
+      <div class="card highlight">
+        <div class="card-title">Balance</div>
+        <div class="card-value" id="balance">₹0</div>
+      </div>
+    </section>
+
+    <!-- Add transaction -->
+    <section class="panel">
+      <h2>Add Something</h2>
+      <div class="form">
+        <input id="desc" type="text" placeholder="Description (Salary, Food)">
+        <input id="amt" type="number" placeholder="Amount ₹">
+        <input id="date" type="date">
+        <select id="category">
+          <option>Food</option>
+          <option>Travel</option>
+          <option>Shopping</option>
+          <option>Bills</option>
+          <option>Salary</option>
+          <option>Other</option>
+        </select>
+        <select id="type">
+          <option value="income">Income</option>
+          <option value="expense">Expense</option>
+        </select>
+        <button id="addBtn" class="btn">Add!</button>
+      </div>
+    </section>
+
+    <!-- Filter -->
+    <section class="panel">
+      <h2>Filter</h2>
+      <div class="form row">
+        <select id="filterType">
+          <option value="all">All</option>
+          <option value="income">Income</option>
+          <option value="expense">Expense</option>
+        </select>
+        <input id="filterText" type="text" placeholder="Search description...">
+        <button id="clearAll" class="btn danger">Clear All</button>
+      </div>
+    </section>
+
+    <!-- Transactions table and chart -->
+    <section class="grid">
+      <div class="panel">
+        <h2>Transactions</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Desc</th>
+              <th>Category</th>
+              <th>Date</th>
+              <th>Type</th>
+              <th>Amount ₹</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody"></tbody>
+        </table>
+      </div>
+
+      <div class="panel">
+        <h2>Income vs Expense 💸</h2>
+        <canvas id="pie"></canvas>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <small>Made with 💛 by Dharshani — MoneyMate</small>
+    </footer>
+
+  </div>
+
+  <!-- JS file -->
+  <script src="script.js"></script>
+</body>
+</html>

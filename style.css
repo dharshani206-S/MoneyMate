@@ -1,0 +1,66 @@
+/* ===== MoneyMate Simple CSS ===== */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+:root {
+  --bg: #f6f8fb;
+  --panel: #fff;
+  --text: #1f2937;
+  --muted: #6b7280;
+  --brand: #4f46e5;
+  --good: #16a34a;
+  --bad: #dc2626;
+  --ring: rgba(79,70,229,0.25);
+}
+
+:root.dark {
+  --bg: #0f172a;
+  --panel: #111827;
+  --text: #e5e7eb;
+  --muted: #9ca3af;
+  --ring: rgba(124,58,237,0.35);
+}
+
+* { box-sizing: border-box; }
+body { margin:0; padding:0; font-family:'Poppins',sans-serif; background:var(--bg); color:var(--text);}
+.app { max-width:1100px; margin:20px auto; padding:0 16px; }
+
+.header { display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; }
+.title { display:flex; align-items:center; gap:10px; }
+.logo { width:36px; height:36px; }
+
+.cards { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-bottom:16px; }
+.card { background:var(--panel); padding:14px; border-radius:12px; box-shadow:0 6px 18px rgba(0,0,0,0.05);}
+.card.highlight { background: linear-gradient(135deg,var(--brand),#7c3aed); color:white;}
+.card-title{ font-size:14px; color:var(--muted);}
+.card-value{ font-size:28px; font-weight:600; margin-top:4px;}
+
+.form { display:grid; grid-template-columns:repeat(6,1fr); gap:8px;}
+.form.row { grid-template-columns:1fr 2fr auto;}
+input, select, .btn{ padding:8px 10px; border-radius:8px; border:1px solid transparent; font-size:14px;}
+:root.dark input, :root.dark select{ background:#1f2937; color:var(--text);}
+input:focus, select:focus, .btn:focus{ outline:none; box-shadow:0 0 0 3px var(--ring); }
+
+.btn{ background:var(--brand); color:white; cursor:pointer; border:none; transition:0.2s;}
+.btn:hover{ transform:translateY(-1px);}
+.btn.danger{ background:var(--bad);}
+.btn.ghost{ background:transparent; border:1px solid #c7c9d1;}
+:root.dark .btn.ghost{ border-color:#374151; color:var(--text);}
+
+.grid{ display:grid; gap:16px; grid-template-columns:1.4fr .8fr;}
+
+table{ width:100%; border-collapse:collapse;}
+thead th{ text-align:left; font-weight:600; font-size:14px; padding:10px 8px; color:var(--muted); border-bottom:1px solid #e5e7eb;}
+tbody td{ padding:12px 8px; font-size:14px; border-bottom:1px solid #eef1f7;}
+.bad{ color:var(--bad); font-weight:600;}
+.good{ color:var(--good); font-weight:600;}
+.action{ display:inline-flex; align-items:center; gap:6px; padding:6px 10px; border-radius:8px; border:1px solid #e5e7eb; background:#f8fafc; cursor:pointer;}
+:root.dark .action{ border-color:#374151; background:#111827;}
+
+.footer{ text-align:center; color:var(--muted); margin:18px 0 28px;}
+
+@media (max-width:900px){
+  .form{ grid-template-columns:1fr 1fr;}
+  .form.row{ grid-template-columns:1fr 1fr;}
+  .cards{ grid-template-columns:1fr;}
+  .grid{ grid-template-columns:1fr;}
+}
