@@ -27,8 +27,8 @@ I built this project to practice **frontend development**, **JavaScript logic**,
   
 ## Technologies Used
 
-* **HTML5** – Structure of the app
-* **CSS3** – Styling and responsive layout
+* **HTML** – Structure of the app
+* **CSS** – Styling and responsive layout
 * **JavaScript (Vanilla JS)** – App logic and DOM manipulation
 * **Chart.js** – Data visualization (pie chart)
 * **LocalStorage** – Persistent data storage
